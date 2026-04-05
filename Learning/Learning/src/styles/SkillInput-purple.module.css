@@ -1,0 +1,153 @@
+.inputContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.labelWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.5px;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: #BD68EE;
+  font-weight: 500;
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  padding: 18px 24px;
+  font-size: 1.05rem;
+  background: rgba(49, 0, 85, 0.4);
+  color: #FFFFFF;
+  border: 2px solid rgba(139, 47, 201, 0.5);
+  border-radius: 14px;
+  font-family: inherit;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  outline: none;
+  font-weight: 500;
+}
+
+.input::placeholder {
+  color: rgba(189, 104, 238, 0.6);
+}
+
+.input:focus {
+  border-color: #BD68EE;
+  background: rgba(49, 0, 85, 0.6);
+  box-shadow: 0 0 0 4px rgba(139, 47, 201, 0.2), 0 8px 20px rgba(139, 47, 201, 0.3);
+  transform: translateY(-2px);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.inputBorder {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8B2FC9, #BD68EE);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 0 0 14px 14px;
+}
+
+.input:focus ~ .inputBorder {
+  transform: scaleX(1);
+}
+
+.suggestionsBox {
+  margin-top: 16px;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(139, 47, 201, 0.15), rgba(189, 104, 238, 0.1));
+  border: 2px solid rgba(139, 47, 201, 0.4);
+  border-radius: 12px;
+  animation: slideDown 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.suggestionsTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #BD68EE;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.suggestionsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.suggestionItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, rgba(139, 47, 201, 0.25), rgba(189, 104, 238, 0.15));
+  border: 2px solid rgba(139, 47, 201, 0.4);
+  border-radius: 10px;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-family: inherit;
+}
+
+.suggestionItem:hover {
+  background: linear-gradient(135deg, rgba(139, 47, 201, 0.4), rgba(189, 104, 238, 0.3));
+  border-color: #BD68EE;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(139, 47, 201, 0.3);
+}
+
+.suggestionIcon {
+  font-size: 1.2rem;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .label { font-size: 1.1rem; }
+  .input { padding: 16px 20px; font-size: 1rem; }
+  .suggestionsList { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .inputContainer { gap: 16px; }
+  .label { font-size: 1rem; }
+  .hint { font-size: 0.8rem; }
+  .input { padding: 14px 16px; font-size: 16px; }
+  .suggestionsBox { padding: 14px; margin-top: 12px; }
+  .suggestionsList { gap: 8px; }
+  .suggestionItem { padding: 10px 12px; font-size: 0.9rem; }
+}
